@@ -1,0 +1,10 @@
+{
+  "name": "manto-online",
+  "version": "0.1.0",
+  "private": true,
+  "description": "بداية تطبيق مانطو متعدد اللاعبين عبر الإنترنت",
+  "main": "src/server.js",
+  "scripts": {"start": "node src/server.js", "dev": "node --watch src/server.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1"}
+}
