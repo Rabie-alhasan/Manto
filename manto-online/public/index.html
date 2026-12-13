@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10251d"><title>مانطو | Manto</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div class="logo">م</div><div><h1>مانطو</h1><p>لعبتك… مع رفقاتك وين ما كانوا</p></div><span class="online"><i></i> أونلاين</span></header>
+    <section class="panel" id="lobby">
+      <div class="eyebrow">أهلاً وسهلاً فيك</div><h2>خلّينا نلعب مانطو</h2><p class="muted">أنشئ غرفة وابعث الرمز لثلاثة لاعبين، أو انضم لغرفة موجودة.</p>
+      <label for="playerName">اسم اللاعب</label><input id="playerName" maxlength="18" placeholder="اكتب اسمك" autocomplete="nickname">
+      <button id="createBtn" class="primary">إنشاء غرفة جديدة</button>
+      <div class="separator"><span>أو</span></div>
+      <label for="roomCode">رمز الغرفة</label><input id="roomCode" maxlength="4" placeholder="مثلاً A7K2" class="code" autocomplete="off">
+      <button id="joinBtn" class="secondary">انضمام إلى غرفة</button>
+      <p id="error" class="error" role="alert"></p>
+    </section>
+    <section class="panel hidden" id="roomPanel">
+      <div class="roomtop"><div><div class="eyebrow">غرفتك جاهزة</div><h2>رمز الغرفة</h2></div><button id="copyBtn" class="copy">نسخ الرمز</button></div>
+      <div class="roomcode" id="roomCodeDisplay">----</div>
+      <p class="muted">ابعث هالرمز لرفقاتك حتى ينضمّوا من أجهزتهم.</p>
+      <h3>اللاعبون <span id="playerCount">0/4</span></h3><div id="players" class="players"></div>
+      <button id="startBtn" class="primary" disabled>ابدأ اللعبة</button>
+      <p id="waiting" class="muted small">ناطرين اكتمال 4 لاعبين…</p>
+    </section>
+    <section class="panel hidden" id="gamePanel"><div class="eyebrow">طاولة مانطو</div><h2>بلّشت اللعبة!</h2><p class="muted">تم توزيع الورق وتجهيز المور والكوم. هلق منكمّل برمجة أدوار اللعب والتشكيلات حسب قوانينك.</p><div id="gameInfo"></div></section>
+    <footer>مانطو © <span id="year"></span> · نسخة تجريبية قيد التطوير</footer>
+  </main>
+  <script src="/socket.io/socket.io.js"></script><script src="/app.js"></script>
+</body></html>
